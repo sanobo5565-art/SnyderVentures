@@ -1,0 +1,399 @@
+
+  const ctaSection = document.querySelector('.cta-section');
+
+const ctaObserver = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+
+        if(entry.isIntersecting){
+            entry.target.classList.add('in-view');
+        } else {
+            entry.target.classList.remove('in-view');
+        }
+
+    });
+},{
+    threshold:0.25
+});
+ctaObserver.observe(ctaSection);
+/* ── CURSOR — только десктоп ── */
+const isMobile = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+if(!isMobile){
+  const dot=document.getElementById('curDot'),ring=document.getElementById('curRing');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px'});
+  (function animCursor(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animCursor)})();
+} else {
+  document.getElementById('cursor').style.display='none';
+  document.body.style.cursor='auto';
+}
+
+/* ── NAVBAR SCROLL ── */
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>60);
+});
+
+/* ── HAMBURGER ── */
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+hamburger && hamburger.addEventListener('click', ()=>{
+  hamburger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+});
+// Закрываем меню при клике на ссылку
+document.querySelectorAll('.mob-link').forEach(a=>{
+  a.addEventListener('click', ()=>{
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+  });
+});
+
+/* ── REVEAL ── */
+function checkReveal(){
+  const wH = window.innerHeight;
+  document.querySelectorAll('.reveal:not(.visible)').forEach(el=>{
+    const r = el.getBoundingClientRect();
+    if(r.top < wH * 0.92 && r.bottom > 0){
+      el.classList.add('visible');
+    }
+  });
+}
+
+if(isMobile){
+  const mobileStyle = document.createElement('style');
+  mobileStyle.textContent = '.reveal{transform:none !important;opacity:0;transition:opacity .7s ease}.reveal.visible{opacity:1}';
+  document.head.appendChild(mobileStyle);
+
+  // Активация карточек услуг при скролле — как hover
+  function checkServiceCards(){
+    const wH = window.innerHeight;
+    const mid = wH / 2;
+    document.querySelectorAll('.service-card').forEach(card=>{
+      const r = card.getBoundingClientRect();
+      const cardMid = r.top + r.height / 2;
+      // Карточка активна когда её центр между 20% и 80% экрана
+      if(cardMid > wH * 0.2 && cardMid < wH * 0.8){
+        card.classList.add('active');
+      } else {
+        card.classList.remove('active');
+      }
+    });
+  }
+
+  window.addEventListener('scroll', ()=>{ checkReveal(); checkServiceCards(); }, {passive:true});
+  [100, 400, 800, 1500].forEach(t => setTimeout(()=>{ checkReveal(); checkServiceCards(); }, t));
+} else {
+  const obs = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting) setTimeout(()=>e.target.classList.add('visible'), 50);
+      else e.target.classList.remove('visible');
+    });
+  },{threshold:0.1, rootMargin:"-50px 0px"});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+}
+
+/* ══════════════════════════════════
+   HERO SLIDER
+══════════════════════════════════ */
+(function(){
+  const slider   = document.getElementById('hero-slider');
+  const slides   = slider.querySelectorAll('.slide');
+  const outers   = slider.querySelectorAll('.outer');
+  const inners   = slider.querySelectorAll('.inner');
+  const images   = slider.querySelectorAll('.bg');
+  const dotsWrap = document.getElementById('dots');
+  const arrow    = document.getElementById('scrollArrow');
+  const cntCur   = document.getElementById('cntCur');
+  const N = slides.length;
+  let cur = -1, activeTl = null;
+  // sliderActive: true = wheel captured by slider, false = page scrolls freely
+  let sliderActive = true;
+
+  // Update total counter
+  const cntTotalEl = document.getElementById('cntTotal');
+  if(cntTotalEl) cntTotalEl.textContent = String(N).padStart(2,'0');
+
+  /* ---------- build char spans ---------- */
+  function makeChars(el, text, isGold){
+    const chars = [];
+    for(let c of text){
+      if(c===' '){
+        const s=document.createElement('span');
+        s.style.cssText='display:inline-block;width:.22em';
+        el.appendChild(s);
+      } else {
+        const s=document.createElement('span');
+        s.style.cssText='display:inline-block';
+        if(isGold) s.style.color='var(--gold)';
+        s.textContent=c;
+        el.appendChild(s);
+        chars.push(s);
+      }
+    }
+    return chars;
+  }
+
+  /* ---------- init all text ---------- */
+  const allChars = [];
+
+  slides.forEach((slide)=>{
+    const slideChars = [];
+
+    const eyebrow = slide.querySelector('.slide-eyebrow');
+    if(eyebrow && eyebrow.dataset.eyebrow){
+      slideChars.push({chars:makeChars(eyebrow, eyebrow.dataset.eyebrow, false), type:'eyebrow'});
+    }
+
+    slide.querySelectorAll('.word-normal, .word-gold').forEach(wordEl=>{
+      if(!wordEl.dataset.word) return;
+      const isGold = wordEl.classList.contains('word-gold');
+      wordEl.textContent='';
+      slideChars.push({chars:makeChars(wordEl, wordEl.dataset.word, isGold), type:'heading'});
+    });
+
+    const sub = slide.querySelector('.slide-sub');
+    if(sub && sub.dataset.sub){
+      slideChars.push({chars:makeChars(sub, sub.dataset.sub, false), type:'sub'});
+    }
+
+    const desc = slide.querySelector('.slide-desc');
+    if(desc){
+      const words = desc.textContent.split(' ');
+      desc.textContent='';
+      const wChars=[];
+      words.forEach(w=>{
+        const sp=document.createElement('span');
+        sp.style.cssText='display:inline-block;margin-right:.3em';
+        sp.textContent=w;
+        desc.appendChild(sp);
+        wChars.push(sp);
+      });
+      slideChars.push({chars:wChars, type:'desc'});
+    }
+
+    allChars.push(slideChars);
+  });
+
+  /* ---------- dots ---------- */
+  slides.forEach((_,i)=>{
+    const d=document.createElement('div');
+    d.className='dot';
+    d.onclick=()=>{ sliderActive=true; go(i, i>cur?1:-1); };
+    dotsWrap.appendChild(d);
+  });
+  const dots=slider.querySelectorAll('.dot');
+
+  /* ---------- init GSAP ---------- */
+  // Все слайды сразу в правильное состояние — вне экрана, невидимы
+  slides.forEach((s,i)=>{
+    gsap.set(s,{autoAlpha: i===0 ? 0 : 0, zIndex:0});
+    gsap.set(outers[i],{yPercent:100});
+    gsap.set(inners[i],{yPercent:-100});
+  });
+
+  /* ---------- transition ---------- */
+  function go(idx, dir){
+    if(idx===cur) return;
+
+    // Убиваем старый tl — но СНАЧАЛА телепортируем всё в чистое состояние
+    if(activeTl){ activeTl.kill(); activeTl=null; }
+
+    // Прячем все слайды кроме текущего и входящего
+    slides.forEach((s,i)=>{
+      if(i!==idx && i!==cur){
+        gsap.set(s,{autoAlpha:0, zIndex:0});
+        gsap.set(outers[i],{yPercent:100});
+        gsap.set(inners[i],{yPercent:-100});
+      }
+    });
+
+    dots.forEach((d,i)=>d.classList.toggle('active',i===idx));
+    cntCur.textContent=String(idx+1).padStart(2,'0');
+    arrow.style.opacity = idx===N-1?'0':'1';
+
+    const f = dir===-1 ? -1 : 1;
+    const isFirst = idx===0;
+    const charDur     = isFirst ? 1.5  : 0.6;
+    const staggerEach = isFirst ? 0.04 : 0.018;
+    const charDelay   = isFirst ? 0.3  : 0.15;
+
+    const tl = gsap.timeline({
+      defaults:{ duration:1.25, ease:'power1.inOut' }
+    });
+    activeTl = tl;
+
+    // --- Уходящий слайд: только parallax фона, исчезает в конце ---
+    if(cur>=0){
+      gsap.set(slides[cur],{autoAlpha:1, zIndex:0});
+      tl.to(images[cur],{yPercent:-15*f, ease:'power1.inOut', duration:1.25},0);
+      tl.set(slides[cur],{autoAlpha:0},1.25);
+    }
+
+    // --- Входящий слайд: сначала ставим за экран через set, потом to(0) ---
+    gsap.set(slides[idx],{autoAlpha:1, zIndex:1});
+    gsap.set(outers[idx],{yPercent: 100*f});
+    gsap.set(inners[idx],{yPercent: -100*f});
+    gsap.set(images[idx],{yPercent: 15*f});
+
+    tl.to(outers[idx],{yPercent:0},0);
+    tl.to(inners[idx],{yPercent:0},0);
+    tl.to(images[idx],{yPercent:0},0);
+
+    // --- Буквы ---
+    allChars[idx].forEach(group=>{
+      const {chars,type}=group;
+      if(!chars.length) return;
+      const d    = type==='desc' ? 0.7 : charDur;
+      const st   = type==='desc' ? 0.04 : staggerEach;
+      const from = type==='desc' ? 'start' : 'random';
+      // Сначала сбрасываем буквы в исходное состояние мгновенно
+      gsap.set(chars,{autoAlpha:0, yPercent: type==='desc' ? 60*f : 140*f});
+      tl.to(chars,{
+        autoAlpha:1, yPercent:0, duration:d, ease:'power2',
+        stagger:{each:st, from}
+      }, charDelay);
+    });
+
+    cur = idx;
+  }
+
+  /* ---------- wheel ---------- */
+  let lastWheel = 0;
+  let wheelDelta = 0; // накопленная дельта для трекпадов
+  let wheelTimer = null;
+
+  function lockPage(){ document.body.style.overflow='hidden'; }
+  function unlockPage(){ document.body.style.overflow=''; }
+
+  window.addEventListener('wheel', e=>{
+    if(sliderActive){
+      e.preventDefault();
+
+      // Накапливаем дельту — защита от трекпада (много мелких событий)
+      wheelDelta += e.deltaY;
+      clearTimeout(wheelTimer);
+      wheelTimer = setTimeout(()=>{ wheelDelta=0; }, 80);
+
+      const now = Date.now();
+      if(now - lastWheel < 600) return; // ждём окончания анимации
+      if(Math.abs(wheelDelta) < 30) return; // фильтр случайных микро-движений
+
+      lastWheel = now;
+      wheelDelta = 0;
+
+      if(e.deltaY > 0){
+        if(cur < N-1){ go(cur+1, 1); }
+        else { sliderActive=false; unlockPage(); }
+      } else {
+        if(cur > 0){ go(cur-1, -1); }
+      }
+    } else {
+      if(e.deltaY < 0 && window.scrollY === 0){
+        sliderActive = true;
+        lockPage();
+        const now = Date.now();
+        if(now - lastWheel < 600) return;
+        lastWheel = now;
+        wheelDelta = 0;
+        go(cur-1, -1);
+      }
+    }
+  },{passive:false});
+
+  lockPage();
+
+  /* ---------- touch — правильная логика для мобильных ---------- */
+  let touchStartY = 0, touchStartX = 0;
+  let touchStartTime = 0;
+  let touchLocked = false; // предотвращаем двойные срабатывания
+
+  window.addEventListener('touchstart', e => {
+    touchStartY = e.touches[0].clientY;
+    touchStartX = e.touches[0].clientX;
+    touchStartTime = Date.now();
+    touchLocked = false;
+  }, {passive: true});
+
+  window.addEventListener('touchmove', e => {
+    // Блокируем скролл страницы пока слайдер активен
+    if(sliderActive) e.preventDefault();
+  }, {passive: false});
+
+  window.addEventListener('touchend', e => {
+    if(touchLocked) return;
+    const dy = touchStartY - e.changedTouches[0].clientY;
+    const dx = touchStartX - e.changedTouches[0].clientX;
+    const absDy = Math.abs(dy);
+    const absDx = Math.abs(dx);
+    const elapsed = Date.now() - touchStartTime;
+
+    // Игнорируем тапы и горизонтальные свайпы
+    if(absDy < 30 || absDx > absDy * 0.8) return;
+    // Игнорируем слишком медленные (скролл, а не свайп)
+    if(elapsed > 600) return;
+
+    const dir = dy > 0 ? 1 : -1;
+
+    if(sliderActive){
+      if(dir === 1 && cur < N - 1){
+        touchLocked = true;
+        go(cur + 1, 1);
+      } else if(dir === 1 && cur === N - 1){
+        // Последний слайд → отпускаем страницу
+        sliderActive = false;
+        unlockPage();
+      } else if(dir === -1 && cur > 0){
+        touchLocked = true;
+        go(cur - 1, -1);
+      }
+      // dir === -1 и cur === 0 — ничего не делаем
+    } else {
+      // Страница скроллится — возврат к слайдеру только если скроллнули вверх до самого верха
+      if(dir === -1 && window.scrollY === 0){
+        sliderActive = true;
+        lockPage();
+        // Уже на первом слайде, просто блокируем
+      }
+    }
+  }, {passive: true});
+
+  arrow.addEventListener('click',()=>{
+    if(cur<N-1){ go(cur+1,1); }
+    else { sliderActive=false; unlockPage(); }
+  });
+
+  go(0,1);
+
+  // Logo click: scroll to top and reset to slide 1
+  document.getElementById('navLogo').addEventListener('click', function(e){
+    e.preventDefault();
+    window.scrollTo({top:0, behavior:'smooth'});
+    sliderActive = true;
+    lockPage();
+    go(0, -1);
+  });
+})();
+
+/* ══ THREE.JS CANVAS ══ */
+(function(){
+  const canvas=document.getElementById('threeCanvas');
+  if(!canvas||!window.THREE)return;
+  const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  const w=canvas.parentElement.clientWidth,h=canvas.parentElement.clientHeight;
+  renderer.setSize(w,h);
+  const scene=new THREE.Scene();
+  const camera=new THREE.PerspectiveCamera(60,w/h,.1,100);
+  camera.position.z=5;
+  const geo=new THREE.BufferGeometry();
+  const count=3000;
+  const pos=new Float32Array(count*3);
+  for(let i=0;i<count*3;i++)pos[i]=(Math.random()-0.5)*16;
+  geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  const mat=new THREE.PointsMaterial({color:0xC9A84C,size:.03,transparent:true,opacity:.6});
+  scene.add(new THREE.Points(geo,mat));
+  let t=0;
+  (function tick(){
+    t+=.002;camera.position.x=Math.sin(t)*.5;camera.position.y=Math.cos(t*.7)*.3;
+    renderer.render(scene,camera);requestAnimationFrame(tick);
+  })();
+})();

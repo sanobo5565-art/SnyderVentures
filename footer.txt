@@ -1,0 +1,22 @@
+﻿<footer>
+  <div class="container footer-content">
+    <div class="footer-col">
+      <div class="footer-logo">Snyder<span>Ventures</span></div>
+      <p class="footer-copy">В© 2025 SnyderVentures. All rights reserved.</p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-links" style="flex-direction:column;gap:12px;align-items:flex-start">
+        <a href="https://t.me/rollse_trollse" target="_blank">TELEGRAM вЂ” @rollse_trollse</a>
+        <a href="https://vk.com/snyderaa" target="_blank">VK вЂ” vk.com/snyderaa</a>
+        <a href="mailto:hello@snyderventures.com">HELLO@SNYDERVENTURES.COM</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <div class="footer-links">
+        <a href="#">Instagram</a>
+        <a href="#">LinkedIn</a>
+        <a href="#">Behance</a>
+      </div>
+    </div>
+  </div>
+</footer>
