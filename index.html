@@ -1181,7 +1181,7 @@ function checkReveal(){
   const wH = window.innerHeight;
   document.querySelectorAll('.reveal').forEach(el=>{
     const r = el.getBoundingClientRect();
-    if(r.top < wH * 0.72 && r.bottom > wH * 0.1){
+    if(r.top < wH * 0.92){
       el.classList.add('visible');
     } else {
       el.classList.remove('visible');
@@ -1191,7 +1191,7 @@ function checkReveal(){
 
 if(isMobile){
   const mobileStyle = document.createElement('style');
-  mobileStyle.textContent = '.reveal{transform:translateY(48px);opacity:0;transition:opacity 1.1s ease, transform 1.2s cubic-bezier(.22,1,.36,1)}.reveal.visible{opacity:1;transform:translateY(0);transition-delay:.18s}';
+  mobileStyle.textContent = '.reveal{transform:translateY(28px);opacity:0;transition:opacity .55s ease, transform .6s cubic-bezier(.22,1,.36,1)}.reveal.visible{opacity:1;transform:translateY(0)}';
   document.head.appendChild(mobileStyle);
 
   // Активация карточек услуг при скролле — как hover
@@ -1200,7 +1200,6 @@ if(isMobile){
     document.querySelectorAll('.service-card').forEach(card=>{
       const r = card.getBoundingClientRect();
       const cardMid = r.top + r.height / 2;
-      // Карточка активна когда её центр между 20% и 80% экрана
       if(cardMid > wH * 0.2 && cardMid < wH * 0.8){
         card.classList.add('active');
       } else {
