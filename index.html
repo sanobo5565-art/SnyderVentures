@@ -3,8 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>SnyderVentures</title>
-<link rel="icon" type="image/png" href="favicon.jpg">
+<title>SnyderVentures — Digital Agency</title>
+<meta name="description" content="SnyderVentures — разработка мобильных приложений и сайтов под iOS, Android и Web. Полный цикл: дизайн, разработка, запуск.">
+<meta property="og:title" content="SnyderVentures — Digital Agency">
+<meta property="og:description" content="Создаём мобильные приложения и сайты, которые меняют рынки — от концепции до выхода в топ.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="favicon.png">
 <link rel="preload" as="image" href="slide2.jpg">
 <link rel="preload" as="image" href="slide1.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,7 +32,6 @@
   --fn-display:'Cormorant Garamond',serif;
   --fn-head:'Syncopate',sans-serif;
   --fn-body:'DM Sans',sans-serif;
-  --fn-bold:'Bebas Neue','The Bold Font Pro',sans-serif;
 }
 .cta-border-top,
 .cta-border-bottom{
@@ -70,16 +74,16 @@
     opacity:1;
     transform:scaleX(1);
 }
-/* ── BOLD FONT для body-текстов ── */
+/* ── body-тексты ── */
 .about-text p,
 .services-intro,
 .svc-desc,
 .process-desc,
 .cta-sub,
 .slide-desc{
-  font-family:'HuxleyCaps', sans-serif;
-  font-weight:400;
-  letter-spacing:.5px;
+  font-family:var(--fn-body);
+  font-weight:300;
+  letter-spacing:.3px;
 }
 
 html{scroll-behavior:smooth;overflow-x:hidden;overscroll-behavior-y:none}
@@ -88,12 +92,19 @@ body{
   color:var(--white);
   font-family:var(--fn-body);
   font-weight:300;
-  cursor:none;
   overflow-x:hidden;
   -webkit-tap-highlight-color:transparent;
   opacity:0;
   transition:opacity .4s ease;
 }
+body.desktop-cursor{cursor:none}
+body.desktop-cursor a,
+body.desktop-cursor button,
+body.desktop-cursor .btn-primary,
+body.desktop-cursor .btn-outline,
+body.desktop-cursor .contact-card,
+body.desktop-cursor .dot,
+body.desktop-cursor .hamburger{cursor:none}
 body.ready{opacity:1;}
 
 /* ── CURSOR ── */
@@ -101,6 +112,11 @@ body.ready{opacity:1;}
 .cur-dot{width:6px;height:6px;background:var(--gold);border-radius:50%;position:absolute;transform:translate(-50%,-50%);transition:transform .1s}
 .cur-ring{width:36px;height:36px;border:1px solid rgba(201,168,76,.45);border-radius:50%;position:absolute;transform:translate(-50%,-50%);transition:all .18s cubic-bezier(.22,1,.36,1)}
 body:has(a:hover) .cur-ring,body:has(button:hover) .cur-ring{transform:translate(-50%,-50%) scale(1.8);border-color:var(--gold);background:rgba(201,168,76,.06)}
+@media(max-width:1024px),(hover:none),(pointer:coarse){
+  #cursor{display:none!important}
+  body.desktop-cursor{cursor:auto!important}
+  body.desktop-cursor a,body.desktop-cursor button,body.desktop-cursor .btn-primary,body.desktop-cursor .btn-outline,body.desktop-cursor .contact-card,body.desktop-cursor .dot,body.desktop-cursor .hamburger{cursor:pointer!important}
+}
 
 /* ── NOISE OVERLAY ── */
 body::before{
@@ -146,7 +162,7 @@ nav.scrolled{backdrop-filter:blur(20px);background:rgba(6,6,8,.85)}
   text-transform:uppercase;
   border:none;outline:none;
   color:rgba(255,255,255,.75);
-  background:transparent;cursor:none;
+  background:transparent;cursor:pointer;
   transition:color .3s;text-decoration:none;
   padding:0;
 }
@@ -177,15 +193,18 @@ nav.scrolled{backdrop-filter:blur(20px);background:rgba(6,6,8,.85)}
   align-items:center;justify-content:center;
   position:absolute;height:100%;width:100%;top:0;
   background-size:cover;background-position:center;
+  will-change:transform;
 }
 
 /* фоны слайдов */
 .slide-1 .bg{
+  background-color:var(--black);
   background-image:
     linear-gradient(180deg,rgba(6,6,8,.55) 0%,rgba(6,6,8,.25) 100%),
     url("slide2.jpg");
 }
 .slide-2 .bg{
+  background-color:var(--black);
   background-image:
     linear-gradient(180deg,rgba(6,6,8,.6) 0%,rgba(6,6,8,.3) 100%),
     url("slide1.jpg");
@@ -260,7 +279,7 @@ nav.scrolled{backdrop-filter:blur(20px);background:rgba(6,6,8,.85)}
   font-family:var(--fn-head);font-size:9px;letter-spacing:3px;
   text-transform:uppercase;padding:18px 44px;
   background:var(--gold);color:var(--black);
-  border:none;cursor:none;font-weight:700;
+  border:none;cursor:pointer;font-weight:700;
   transition:all .3s;text-decoration:none;display:inline-block;
   position:relative;overflow:hidden;
 }
@@ -275,7 +294,7 @@ nav.scrolled{backdrop-filter:blur(20px);background:rgba(6,6,8,.85)}
   font-family:var(--fn-head);font-size:9px;letter-spacing:3px;
   text-transform:uppercase;padding:18px 44px;
   background:transparent;color:var(--white);
-  border:1px solid rgba(255,255,255,.2);cursor:none;
+  border:1px solid rgba(255,255,255,.2);cursor:pointer;
   transition:all .3s;text-decoration:none;display:inline-block;
 }
 .btn-outline:hover{border-color:var(--gold);color:var(--gold)}
@@ -284,12 +303,14 @@ nav.scrolled{backdrop-filter:blur(20px);background:rgba(6,6,8,.85)}
 .slide-grid-overlay{
   position:absolute;inset:0;z-index:1;pointer-events:none;
   background-image:
-    linear-gradient(rgba(201,168,76,.035) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(201,168,76,.035) 1px,transparent 1px);
-  background-size:80px 80px;
-  animation:gridShift 20s linear infinite;
+    linear-gradient(rgba(201,168,76,.012) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(201,168,76,.012) 1px,transparent 1px);
+  background-size:120px 120px;
+  animation:gridShift 30s linear infinite;
 }
-@keyframes gridShift{from{background-position:0 0}to{background-position:80px 80px}}
+@keyframes gridShift{from{background-position:0 0}to{background-position:120px 120px}}
+@media(prefers-reduced-motion:reduce){.slide-grid-overlay{animation:none}}
+@media(max-width:768px){.slide-grid-overlay{display:none}}
 
 /* индикатор слайда */
 .slide-counter{display:none}
@@ -388,7 +409,7 @@ section{position:relative;z-index:2}
 /* ── PROCESS ── */
 .process{padding:140px 0}
 .process-list{margin-top:80px}
-.process-item{display:grid;grid-template-columns:80px 1fr 1fr;gap:40px;align-items:start;padding:50px 0;border-bottom:1px solid rgba(201,168,76,.08);transition:background .3s;cursor:none;position:relative}
+.process-item{display:grid;grid-template-columns:80px 1fr 1fr;gap:40px;align-items:start;padding:50px 0;border-bottom:1px solid rgba(201,168,76,.08);transition:background .3s;cursor:default;position:relative}
 .process-item::before{content:'';position:absolute;left:-60px;right:-60px;top:0;bottom:0;background:rgba(201,168,76,.02);opacity:0;transition:opacity .3s}
 .process-item:hover::before{opacity:1}
 .process-num{font-family:var(--fn-display);font-size:52px;font-weight:300;font-style:italic;color:rgba(201,168,76,.25);line-height:1}
@@ -440,7 +461,7 @@ footer{padding:80px 60px 60px;border-top:1px solid rgba(201,168,76,.1);position:
   text-decoration:none;
   transition:all .4s cubic-bezier(.22,1,.36,1);
   position:relative;overflow:hidden;
-  cursor:none;
+  cursor:pointer;
 }
 .contact-card::before{
   content:'';position:absolute;inset:0;
@@ -495,6 +516,8 @@ footer{padding:80px 60px 60px;border-top:1px solid rgba(201,168,76,.1);position:
 @media(max-width:900px){
   nav{padding:20px 24px;grid-template-columns:1fr auto 1fr;}
   .nav-links-left,.nav-links-right{display:none}
+  .hamburger{display:flex!important}
+  .mobile-menu{display:block!important}
   .container{padding:0 24px}
   .about-grid{grid-template-columns:1fr;gap:48px}
   .service-card{padding:40px 32px}
@@ -561,68 +584,6 @@ footer{padding:80px 60px 60px;border-top:1px solid rgba(201,168,76,.1);position:
 .mobile-menu.open a:nth-child(4){transition-delay:.19s}
 .mobile-menu a:hover{color:var(--gold)}
 
-/* ── MOBILE RESPONSIVE ── */
-@media(max-width:768px){
-  nav{
-    padding:18px 24px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    position:relative;
-  }
-  .nav-logo{
-    font-size:11px;padding:6px 0;
-    position:static;
-    text-align:center;
-    flex:1;
-    justify-self:center;
-  }
-  .nav-links-left,.nav-links-right{display:none}
-  .hamburger{
-    display:flex;
-    position:absolute;
-    right:24px;
-    top:50%;
-    transform:translateY(-50%);
-  }
-  .mobile-menu{display:block}
-  .container{padding:0 24px}
-
-  /* слайд 1 — SnyderVentures ещё крупнее */
-  .slide-1 .slide-heading{font-size:clamp(58px,15vw,100px) !important;white-space:normal !important;text-align:center}
-  .slide-1 .slide-content{align-items:center;text-align:center;}
-  .slide-2 .slide-content{align-items:center;text-align:center;}
-  /* слайд 2 — Build большой, Software Development Agency средний */
-  .slide-2 .slide-heading:first-of-type{font-size:clamp(56px,13vw,90px) !important}
-  .slide-2 .slide-heading[style]{font-size:clamp(31px,6.5vw,48px) !important}
-
-  .slide-sub{font-size:clamp(10px,3vw,14px);letter-spacing:3px}
-  .slide-desc{font-size:clamp(12px,3.5vw,15px);max-width:90vw;padding:0 16px;text-align:center}
-
-  /* услуги */
-  .services-header{
-    flex-direction:column;
-    align-items:flex-start;
-    gap:20px;
-    margin-bottom:40px;
-  }
-  .services-intro{max-width:100%;text-align:left}
-  .service-card{padding:32px 24px}
-  .svc-desc{max-width:100%}
-  .cta-bg-logo{
-  background-size: cover;
-  background-position: center;
-}
-  .nav-dots{right:16px;gap:10px}
-  footer .container{flex-direction:column;align-items:center;text-align:center}
-  .footer-logo{font-size:12px}
-  .footer-links{justify-content:center;flex-wrap:wrap}
-  .process-item{grid-template-columns:50px 1fr;gap:20px}
-  .process-item > *:last-child{grid-column:2}
-  .contacts-grid{grid-template-columns:1fr 1fr}
-  .stat-num{font-size:48px}
-  .about-grid{grid-template-columns:1fr;gap:48px}
-}
 
 @media(max-width:480px){
   nav{padding:14px 20px}
@@ -637,11 +598,7 @@ footer{padding:80px 60px 60px;border-top:1px solid rgba(201,168,76,.1);position:
   .stat-box{padding:28px 20px}
 }
 
-/* ══════════════════════════════════════════════
-   ПОЛНАЯ МОБИЛЬНАЯ АДАПТАЦИЯ
-══════════════════════════════════════════════ */
-
-/* ── Базовые переопределения для мобильных ── */
+/* ── MOBILE RESPONSIVE ── */
 @media(max-width:768px){
 
   /* --- NAV --- */
@@ -674,7 +631,6 @@ footer{padding:80px 60px 60px;border-top:1px solid rgba(201,168,76,.1);position:
   /* --- HERO SLIDER --- */
   #hero-slider{
     height:100svh; /* safe-area для iOS */
-    height:100vh;
   }
 
   /* Slide 1 — SnyderVentures */
@@ -684,6 +640,7 @@ footer{padding:80px 60px 60px;border-top:1px solid rgba(201,168,76,.1);position:
     text-align:center;
     line-height:.9;
     flex-direction:column;
+    align-items:center;
     gap:0;
     letter-spacing:-1px;
   }
@@ -708,6 +665,7 @@ footer{padding:80px 60px 60px;border-top:1px solid rgba(201,168,76,.1);position:
     letter-spacing:0;
     margin-top:24px!important;
     flex-direction:column;
+    align-items:center;
     gap:.1em;
   }
   .slide-sub{
@@ -923,6 +881,8 @@ footer{padding:80px 60px 60px;border-top:1px solid rgba(201,168,76,.1);position:
   html{ -webkit-overflow-scrolling:touch; }
   /* Fix 100vh on mobile browsers (address bar) */
   #hero-slider{ height:100svh; }
+  /* Allow native scroll outside slider */
+  section, footer, .marquee-wrap{ touch-action:pan-y; }
 }
 
 </style>
@@ -1104,7 +1064,7 @@ footer{padding:80px 60px 60px;border-top:1px solid rgba(201,168,76,.1);position:
     <div class="contacts-grid reveal">
 
       <!-- Telegram -->
-      <a href="https://t.me/rollse_trollse" target="_blank" class="contact-card">
+      <a href="https://t.me/rollse_trollse" target="_blank" rel="noopener noreferrer" class="contact-card">
         <div class="contact-icon">
           <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.869 4.326-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.829.941z"/></svg>
         </div>
@@ -1113,7 +1073,7 @@ footer{padding:80px 60px 60px;border-top:1px solid rgba(201,168,76,.1);position:
       </a>
 
       <!-- VK -->
-      <a href="https://vk.com/snyderaa" target="_blank" class="contact-card">
+      <a href="https://vk.com/snyderaa" target="_blank" rel="noopener noreferrer" class="contact-card">
         <div class="contact-icon">
           <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.785 16.241s.288-.032.436-.194c.136-.148.132-.427.132-.427s-.02-1.304.587-1.496c.596-.19 1.365 1.26 2.179 1.818.614.422 1.08.33 1.08.33l2.17-.03s1.135-.07.597-1.038c-.044-.073-.314-.661-1.618-1.869-1.366-1.262-1.183-1.058.462-3.243.999-1.33 1.398-2.141 1.272-2.488-.12-.331-.851-.244-.851-.244l-2.44.016s-.181-.025-.315.056c-.132.079-.216.262-.216.262s-.387 1.03-.903 1.907c-1.088 1.85-1.524 1.948-1.702 1.834-.414-.267-.31-1.073-.31-1.645 0-1.789.271-2.533-.527-2.733-.265-.064-.46-.106-1.138-.113-.871-.009-1.608.003-2.025.207-.277.136-.491.44-.361.457.161.021.527.099.72.363.248.341.24 1.106.24 1.106s.143 2.108-.333 2.369c-.327.18-.775-.187-1.737-1.865-.494-.855-.867-1.801-.867-1.801s-.072-.176-.202-.271c-.157-.115-.376-.151-.376-.151l-2.322.015s-.348.01-.476.161c-.113.135-.009.414-.009.414s1.816 4.249 3.872 6.391c1.885 1.963 4.025 1.834 4.025 1.834h.97z"/></svg>
         </div>
@@ -1122,7 +1082,7 @@ footer{padding:80px 60px 60px;border-top:1px solid rgba(201,168,76,.1);position:
       </a>
 
 <!-- X -->
-    <a href="https://x.com/AnatolySnyder" target="_blank" class="contact-card">
+    <a href="https://x.com/AnatolySnyder" target="_blank" rel="noopener noreferrer" class="contact-card">
   <div class="contact-icon">
     <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
       <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.847h-7.406l-5.8-7.584-6.64 7.584H.474l8.6-9.83L0 1.153h7.594l5.243 6.932L18.901 1.153zm-1.29 19.494h2.04L6.486 3.24H4.298l13.313 17.407z"/>
@@ -1133,7 +1093,7 @@ footer{padding:80px 60px 60px;border-top:1px solid rgba(201,168,76,.1);position:
 </a>
 
       <!-- GitHub -->
-      <a href="https://github.com/sanobo5565-art" target="_blank" class="contact-card">
+      <a href="https://github.com/sanobo5565-art" target="_blank" rel="noopener noreferrer" class="contact-card">
         <div class="contact-icon">
           <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
         </div>
@@ -1159,7 +1119,7 @@ footer{padding:80px 60px 60px;border-top:1px solid rgba(201,168,76,.1);position:
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>if(window.innerWidth>768){document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>')}</script>
 <script>
   const ctaSection = document.querySelector('.cta-section');
 
@@ -1180,13 +1140,20 @@ ctaObserver.observe(ctaSection);
 /* ── CURSOR — только десктоп ── */
 const isMobile = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
 if(!isMobile){
+  document.body.classList.add('desktop-cursor');
   const dot=document.getElementById('curDot'),ring=document.getElementById('curRing');
-  let mx=0,my=0,rx=0,ry=0;
+  let mx=0,my=0,rx=0,ry=0,rafRunning=true;
   document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px'});
-  (function animCursor(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animCursor)})();
+  (function animCursor(){
+    const dx=mx-rx, dy=my-ry;
+    rx+=dx*.12; ry+=dy*.12;
+    ring.style.left=rx+'px'; ring.style.top=ry+'px';
+    if(Math.abs(dx)>0.3||Math.abs(dy)>0.3) requestAnimationFrame(animCursor);
+    else rafRunning=false;
+  })();
+  document.addEventListener('mousemove',()=>{if(!rafRunning){rafRunning=true;(function animCursor(){const dx=mx-rx,dy=my-ry;rx+=dx*.12;ry+=dy*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';if(Math.abs(dx)>0.3||Math.abs(dy)>0.3)requestAnimationFrame(animCursor);else rafRunning=false;})()}});
 } else {
   document.getElementById('cursor').style.display='none';
-  document.body.style.cursor='auto';
 }
 
 /* ── NAVBAR SCROLL ── */
